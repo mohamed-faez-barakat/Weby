@@ -2,6 +2,26 @@
 
 Weby is a front-end educational website built with HTML, CSS, JavaScript, and Bootstrap. Its pages introduce web-development topics and provide a small learning-resource experience.
 
+## Project walkthrough
+
+| Page | Role |
+| --- | --- |
+| [Home](index.html) | Entry point to the learning website |
+| [Courses](courses%20overview.html) | Overview of learning topics |
+| [Resource library](resource%20library.html) | Learning resources |
+| [HTML](html.html), [CSS](css.html), [JavaScript](JS.html), [Bootstrap](bootstrap.html) | Individual lesson pages |
+| [Contact](contact.html) and [form](form.html) | Example front-end form interfaces |
+
+## Portfolio highlights
+
+- Multi-page navigation and consistent styling using HTML, CSS, and Bootstrap.
+- Local media assets and embedded lesson videos.
+- Static front-end project; forms should be treated as demos, not a service that stores or sends submissions.
+
+## Deployment and verification
+
+This static project is suitable for GitHub Pages. Before publishing, verify permissions for the embedded media and check all links and video paths. Once deployed, test the home page, course navigation and forms on desktop and mobile.
+
 ## Topics and pages
 
 - HTML, CSS, JavaScript, and Bootstrap learning pages
