@@ -1,0 +1,26 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const get = file => fs.readFileSync(path.join(__dirname,file),'utf8');
+const nodes = Object.fromEntries(['myForm','last','cal','dateandtime','sel','hours'].map(id=>[id,{value:'',textContent:''}]));
+const form=nodes.myForm, handlers={};
+let level='Beginner', selected=['Videos'];
+form.addEventListener=(event,fn)=>handlers[event]=fn;
+form.querySelector=()=>level?{value:level}:null;
+form.querySelectorAll=()=>selected.map(value=>({value}));
+vm.runInNewContext(get('study-planner.js'),{document:{getElementById:id=>nodes[id]}});
+let prevented=false;
+const submit=()=>{prevented=false;handlers.submit({preventDefault(){prevented=true}});assert(prevented)};
+nodes.sel.value='HTML'; nodes.hours.value='4';submit();
+assert.match(nodes.cal.textContent,/2.00 weeks/);assert.match(nodes.last.value,/Weekly hours: 4/);
+for (const value of ['0','169','NaN','Infinity','2.5','']) {nodes.hours.value=value;submit();assert.equal(nodes.last.value,'');assert.match(nodes.cal.textContent,/Select a valid/)}
+nodes.hours.value='4';nodes.sel.value='<img src=x onerror=alert(1)>';submit();assert.equal(nodes.last.value,'');assert(!nodes.cal.textContent.includes('<img'));
+nodes.sel.value='HTML';level='__proto__';submit();assert.equal(nodes.last.value,'');
+level='Beginner';selected=[];submit();assert.equal(nodes.last.value,'');
+selected=['Videos'];submit();handlers.input();assert.equal(nodes.last.value,'');
+assert(!/type=["'](?:password|email)["']|accounts\.google\.com|facebook\.com\/login|<form\b/i.test(get('contact.html')));
+assert(!/type=["'](?:password|email)["']|firstname|secname/.test(get('form.html')));
+assert(get('form.html').includes("form-action 'none'"));
+assert(!/innerHTML|outerHTML|document\.write|eval\(/.test(get('study-planner.js')));
+console.log('PASS: calculator bounds, allowlists, injection rejection, clearing, prevention, and demo contact privacy');
