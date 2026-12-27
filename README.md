@@ -2,6 +2,20 @@
 
 Weby is a front-end educational website built with HTML, CSS, JavaScript, and Bootstrap. Its pages introduce web-development topics and provide a small learning-resource experience.
 
+## Live demo
+
+[Open Weby](https://mohamed-faez-barakat.github.io/Weby/) · [Screenshot gallery](https://mohamed-faez-barakat.github.io/Weby/screenshots.html)
+
+## Screenshots
+
+Actual browser captures of the deployed website on December 27, 2026.
+
+![Weby home page](screenshots/home.jpg)
+
+![Courses overview](screenshots/courses.jpg)
+
+![Study planner with a calculated result](screenshots/study-planner.jpg)
+
 ## Project walkthrough
 
 | Page | Role |
@@ -20,7 +34,7 @@ Weby is a front-end educational website built with HTML, CSS, JavaScript, and Bo
 
 ## Deployment and verification
 
-This static project is suitable for GitHub Pages. Before publishing, verify permissions for the embedded media and check all links and video paths. Once deployed, test the home page, course navigation and forms on desktop and mobile.
+Published on GitHub Pages with HTTPS. The home page, course navigation, contact demo and study calculator were verified in a desktop browser. The planner runs locally without collecting personal information; it rejects invalid inputs. Run `node security_test.cjs` to repeat the local regression test. Mobile layout, embedded media permissions and all lesson videos still require separate verification.
 
 ## Topics and pages
 
